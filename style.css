@@ -420,6 +420,6 @@ button[data-booking], .booking-close { appearance: none; -webkit-text-fill-color
 .header .brand-lockup span { max-width: none; }
 .footer .brand-lockup img { width: clamp(4.5rem, 9vw, 6.75rem); }
 @media (max-width: 480px) {
-  .brand-lockup { gap: 0; }
-  .header .brand-lockup img { margin-left: -.35rem; }
+  .header .brand-lockup { gap: .2rem; }
+  .header .brand-lockup img { margin-left: 0; }
 }
