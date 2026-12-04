@@ -224,9 +224,7 @@ if (window.gsap && window.ScrollTrigger && window.Lenis) {
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(tick);
 
-    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    intro.from('.hero-copy > *', { opacity: 0, y: 24, duration: .68, stagger: .12 }, .06);
-    intro.from('.hero-slides', { scale: 1.15, opacity: 0, duration: .85 }, 0);
+    // The hero entrance runs in CSS from the first paint (see style.css).
 
     document.querySelectorAll('[data-split]').forEach((heading) => {
       gsap.from(splitHeading(heading), {

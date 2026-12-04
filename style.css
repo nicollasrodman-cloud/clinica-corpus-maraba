@@ -423,3 +423,24 @@ button[data-booking], .booking-close { appearance: none; -webkit-text-fill-color
   .header .brand-lockup { gap: .2rem; }
   .header .brand-lockup img { margin-left: 0; }
 }
+
+/* Gallery: three results side by side on wide screens; a lone last item is centred. */
+@media (min-width: 760px) and (max-width: 999px) {
+  .results-gallery > .result-figure:last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%, 25rem); }
+}
+@media (min-width: 1000px) {
+  .results-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Hero entrance: pure CSS, so it starts with the first paint instead of
+   waiting for the animation scripts (which made the hero show, vanish and replay). */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hero-photo { from { opacity: 0; transform: scale(1.05); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slides { animation: hero-photo .9s cubic-bezier(.22, .61, .36, 1) both; }
+  .hero-copy > * { animation: hero-rise .7s cubic-bezier(.22, .61, .36, 1) both; }
+  .hero-copy > :nth-child(1) { animation-delay: .1s; }
+  .hero-copy > :nth-child(2) { animation-delay: .2s; }
+  .hero-copy > :nth-child(3) { animation-delay: .3s; }
+  .hero-copy > :nth-child(4) { animation-delay: .4s; }
+}
